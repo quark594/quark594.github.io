@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>电脑怎么看不良网站 | 净网卫士安全浏览指南_家庭电脑防护手册</title>
+<meta name="description" content="净网卫士为你解析电脑怎么看不良网站留下的痕迹，教你识别风险页面、查看浏览记录、设置家庭网络防护，守护家人上网安全。">
+<meta name="keywords" content="电脑怎么看不良网站,浏览记录查看,不良网站识别,家庭网络防护,网络安全">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://www.jingwangweishi.example/">
+<meta property="og:title" content="电脑怎么看不良网站 | 净网卫士安全浏览指南">
+<meta property="og:description" content="净网卫士为你解析电脑怎么看不良网站留下的痕迹，教你识别风险页面、查看浏览记录、设置家庭网络防护。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#0f4bbf;
+  --brand-soft:#e7f0ff;
+  --accent:#00a48c;
+  --accent-soft:#e0f7f3;
+  --ink:#1b2436;
+  --ink-2:#3d4a63;
+  --muted:#6b7a94;
+  --line:#dde5f0;
+  --bg:#f6f9ff;
+  --card:#ffffff;
+  --warn:#c2410c;
+  --radius:16px;
+  --shadow:0 10px 30px rgba(24,54,110,.09);
+  --maxw:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+}
+img{max-width:100%;height:auto;display:block}
+a{color:var(--brand-dark);text-decoration:none}
+a:hover{text-decoration:underline}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em}
+h1{font-size:clamp(1.7rem,3.4vw,2.6rem);letter-spacing:.5px}
+h2{font-size:clamp(1.3rem,2.4vw,1.85rem)}
+h3{font-size:clamp(1.05rem,1.7vw,1.25rem)}
+p{margin:0 0 1em}
+.wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 20px}
+.section{padding:clamp(38px,6vw,76px) 0}
+.eyebrow{
+  display:inline-block;font-size:.8rem;letter-spacing:2px;color:var(--brand-dark);
+  background:var(--brand-soft);padding:4px 12px;border-radius:999px;font-weight:600;margin-bottom:14px;
+}
+.lead{color:var(--ink-2);font-size:1.02rem}
+
+/* header */
+header.site{
+  position:sticky;top:0;z-index:60;background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:1.08rem;color:var(--ink)}
+.brand .logo{width:34px;height:34px;border-radius:10px;background:linear-gradient(135deg,var(--brand),var(--accent));display:grid;place-items:center;color:#fff;font-size:1rem}
+.nav-links{display:flex;gap:6px;align-items:center;list-style:none;margin:0;padding:0}
+.nav-links a{padding:8px 12px;border-radius:10px;font-size:.94rem;color:var(--ink-2)}
+.nav-links a:hover,.nav-links a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);text-decoration:none;outline:none}
+.nav-links a:focus-visible{box-shadow:0 0 0 2px var(--brand)}
+.burger{display:none;border:1px solid var(--line);background:#fff;border-radius:10px;width:42px;height:42px;font-size:1.2rem;cursor:pointer;color:var(--ink)}
+.burger:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:
+  radial-gradient(900px 380px at 85% -10%,rgba(0,164,140,.16),transparent 60%),
+  radial-gradient(800px 400px at 5% 0%,rgba(31,111,235,.16),transparent 60%),
+  #fff;
+  border-bottom:1px solid var(--line);
+}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:center;padding:clamp(36px,6vw,72px) 0}
+.hero h1 span{color:var(--brand-dark)}
+.hero .lead{max-width:52ch}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;font-weight:600;font-size:.95rem;border:1px solid transparent;cursor:pointer;transition:.2s}
+.btn-primary{background:var(--brand);color:#fff}
+.btn-primary:hover{background:var(--brand-dark);text-decoration:none}
+.btn-ghost{background:#fff;color:var(--brand-dark);border-color:var(--line)}
+.btn-ghost:hover{background:var(--brand-soft);text-decoration:none}
+.hero-card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:22px}
+.hero-card ul{margin:0;padding-left:18px;color:var(--ink-2);font-size:.95rem}
+.hero-card li{margin-bottom:8px}
+.mini-stat{display:flex;gap:22px;margin-top:16px;flex-wrap:wrap}
+.mini-stat div{font-size:.85rem;color:var(--muted)}
+.mini-stat strong{display:block;font-size:1.35rem;color:var(--brand-dark)}
+.hero-media{border-radius:var(--radius);overflow:hidden;border:1px solid var(--line);box-shadow:var(--shadow)}
+
+/* cards */
+.grid{display:grid;gap:22px}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:transform .22s,box-shadow .22s,border-color .22s}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#c9d9f5}
+.card .icon{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--brand-soft);color:var(--brand-dark);font-weight:800;margin-bottom:14px}
+.card p{color:var(--ink-2);font-size:.95rem;margin-bottom:0}
+.card h3{margin-bottom:.4em}
+
+/* steps */
+.steps{counter-reset:s;display:grid;gap:18px}
+.step{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px 22px 74px}
+.step::before{
+  counter-increment:s;content:counter(s);position:absolute;left:20px;top:22px;
+  width:36px;height:36px;border-radius:50%;background:var(--brand);color:#fff;
+  display:grid;place-items:center;font-weight:700;font-size:.95rem
+}
+.step h3{margin-bottom:.3em}
+.step p{margin-bottom:.4em;color:var(--ink-2);font-size:.95rem}
+.tag{display:inline-block;font-size:.78rem;padding:2px 9px;border-radius:999px;background:var(--accent-soft);color:#006b5a;margin-right:6px}
+
+/* filter/search */
+.toolbar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-bottom:24px}
+.search-box{position:relative;flex:1 1 260px}
+.search-box input{
+  width:100%;padding:12px 16px 12px 40px;border-radius:12px;border:1px solid var(--line);
+  font-size:.95rem;background:#fff;color:var(--ink);
+}
+.search-box input:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(31,111,235,.15)}
+.search-box::before{content:"🔍";position:absolute;left:13px;top:50%;transform:translateY(-50%);opacity:.6;font-size:.9rem}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 15px;font-size:.86rem;cursor:pointer;color:var(--ink-2);transition:.18s}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark)}
+.chip[aria-pressed="true"]{background:var(--brand);color:#fff;border-color:var(--brand)}
+.chip:focus-visible,.btn:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.no-result{display:none;padding:22px;text-align:center;color:var(--muted);background:#fff;border:1px dashed var(--line);border-radius:var(--radius)}
+
+/* list card with actions */
+.article-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.2s}
+.article-card:hover{box-shadow:var(--shadow);border-color:#c9d9f5}
+.meta{font-size:.82rem;color:var(--muted);margin-bottom:10px;display:flex;gap:12px;flex-wrap:wrap}
+.article-card p{color:var(--ink-2);font-size:.95rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px;align-items:center}
+.act{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:6px 14px;font-size:.85rem;cursor:pointer;color:var(--ink-2);transition:.18s}
+.act:hover{border-color:var(--brand);color:var(--brand-dark)}
+.act.active{background:var(--brand-soft);border-color:var(--brand);color:var(--brand-dark);font-weight:600}
+.act:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:12px;overflow:hidden}
+.faq-q{width:100%;text-align:left;background:none;border:none;padding:18px 20px;font-size:1rem;font-weight:600;color:var(--ink);display:flex;justify-content:space-between;gap:16px;cursor:pointer}
+.faq-q:hover{background:var(--brand-soft)}
+.faq-q:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.faq-q .arrow{transition:transform .25s;color:var(--brand)}
+.faq-q[aria-expanded="true"] .arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;padding:0 20px;color:var(--ink-2);font-size:.95rem}
+.faq-a.open{max-height:420px;padding-bottom:18px}
+
+/* banner */
+.banner{background:linear-gradient(120deg,#0f4bbf,#1f6feb 55%,#00a48c);color:#fff;border-radius:22px;padding:clamp(28px,5vw,52px);display:grid;grid-template-columns:1.3fr .7fr;gap:28px;align-items:center;box-shadow:var(--shadow)}
+.banner h2{color:#fff}
+.banner p{color:rgba(255,255,255,.9);margin-bottom:0}
+.banner .btn-ghost{background:#fff;border-color:#fff;color:var(--brand-dark)}
+.banner-emoji{font-size:clamp(3rem,8vw,5.4rem);text-align:center;line-height:1}
+.banner img{border-radius:16px}
+
+/* footer */
+footer.site{background:#0f1a2e;color:#c6d2e6;padding:52px 0 26px;margin-top:20px}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:30px}
+footer h3{color:#fff;font-size:1rem;margin-bottom:14px}
+footer a{color:#c6d2e6;font-size:.9rem;display:block;margin-bottom:8px}
+footer a:hover{color:#fff}
+footer p{font-size:.9rem;color:#9fb0cb}
+.copy{border-top:1px solid rgba(255,255,255,.12);margin-top:34px;padding-top:20px;text-align:center;font-size:.85rem;color:#8fa1bd}
+
+/* top button */
+#toTop{
+  position:fixed;right:20px;bottom:24px;width:48px;height:48px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;font-size:1.2rem;cursor:pointer;
+  box-shadow:0 8px 20px rgba(31,111,235,.4);opacity:0;visibility:hidden;transition:.25s;z-index:70
+}
+#toTop.show{opacity:1;visibility:visible}
+#toTop:hover{background:var(--brand-dark)}
+
+/* toast */
+#toast{
+  position:fixed;left:50%;bottom:32px;transform:translate(-50%,20px);background:#1b2436;color:#fff;
+  padding:12px 22px;border-radius:999px;font-size:.9rem;opacity:0;visibility:hidden;transition:.28s;z-index:90
+}
+#toast.show{opacity:1;visibility:visible;transform:translate(-50%,0)}
+
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .grid-3{grid-template-columns:repeat(2,1fr)}
+  .footer-grid{grid-template-columns:1fr 1fr}
+  .banner{grid-template-columns:1fr;text-align:left}
+  .banner-emoji{text-align:left}
+}
+@media (max-width:768px){
+  .nav-links{
+    position:absolute;left:0;right:0;top:66px;background:#fff;border-bottom:1px solid var(--line);
+    flex-direction:column;align-items:stretch;padding:10px 16px 18px;gap:4px;
+    display:none;box-shadow:0 14px 24px rgba(24,54,110,.08)
+  }
+  .nav-links.open{display:flex}
+  .nav-links a{padding:11px 12px}
+  .burger{display:block}
+  .grid-3,.grid-2{grid-template-columns:1fr}
+  .footer-grid{grid-template-columns:1fr}
+  .step{padding-left:24px}
+  .step::before{position:static;display:inline-grid;margin-bottom:10px}
+  .section{padding:34px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="净网卫士首页">
+      <span class="logo" aria-hidden="true">净</span>
+      <span>净网卫士</span>
+    </a>
+    <button class="burger" id="burger" aria-controls="navLinks" aria-expanded="false" aria-label="展开导航菜单">☰</button>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#intro">认识风险</a></li>
+      <li><a href="#methods">查看方法</a></li>
+      <li><a href="#cases">场景解析</a></li>
+      <li><a href="#filter">自查清单</a></li>
+      <li><a href="#faq">常见问题</a></li>
+      <li><a href="#contact">联系我们</a></li>
+    </ul>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <span class="eyebrow">家庭电脑 · 安全浏览指南</span>
+        <h1>电脑怎么看不良网站？一份可落地的<span>安全检查与防护思路</span></h1>
+        <p class="lead">很多家长与办公用户都想知道「电脑怎么看不良网站」是否留下记录、如何判断风险、怎样设置防护。净网卫士整理了一套从浏览器记录、系统痕迹到家庭网络的整体思路，帮助你理性查看、科学拦截，把问题解决在发生之前。</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#methods">查看具体方法</a>
+          <a class="btn btn-ghost" href="#filter">打开自查清单</a>
+        </div>
+        <div class="mini-stat">
+          <div><strong>6 类</strong>常见痕迹来源</div>
+          <div><strong>4 步</strong>家庭防护设置</div>
+          <div><strong>12 条</strong>自查要点</div>
+        </div>
+      </div>
+      <div>
+        <div class="hero-media">
+          <img src="https://images.unsplash.com/photo-1517430816045-df4b7de11d1d?auto=format&fit=crop&w=900&q=70" alt="家庭电脑屏幕上显示浏览器历史记录界面，用于查看是否访问过不良网站" width="900" height="600" loading="eager">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section" id="intro">
+    <div class="wrap">
+      <span class="eyebrow">先理解，再行动</span>
+      <h2>「电脑怎么看不良网站」背后，其实是在问三件事</h2>
+      <p class="lead">当人们搜索电脑怎么看不良网站时，往往带着不同的出发点：有人担心孩子误点弹窗，有人想确认办公电脑是否被他人使用，也有人只是好奇浏览痕迹能否被找回。把问题拆开，答案会更清晰，也更有分寸。</p>
+      <div class="grid grid-3" style="margin-top:26px">
+        <article class="card">
+          <div class="icon" aria-hidden="true">①</div>
+          <h3>是否留下痕迹</h3>
+          <p>主流浏览器会保存历史记录、缓存文件与下载列表。电脑怎么看不良网站的第一层，就是理解这些记录存在哪里、保留多久、何时会被清理。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">②</div>
+          <h3>是否存在风险</h3>
+          <p>不良网站常夹带诱导下载、虚假中奖与钓鱼表单。与其纠结单条记录，不如关注电脑是否出现异常弹窗、主页被改、运行变慢等信号。</p>
+        </article>
+        <article class="card">
+          <div class="icon" aria-hidden="true">③</div>
+          <h3>如何提前拦截</h3>
+          <p>比起事后翻记录，浏览器安全设置、家庭 DNS 过滤与路由器家长控制，能让电脑怎么看不良网站这个问题从源头减少发生。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- METHODS -->
+  <section class="section" id="methods" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">操作路径</span>
+      <h2>电脑怎么看不良网站留下的记录：四条常见路径</h2>
+      <p class="lead">下面四条路径覆盖了大多数家用与办公场景。请注意，查看他人设备前应先取得同意，未成年人设备则由监护人依法依规引导使用。</p>
+
+      <div class="steps" style="margin-top:28px">
+        <div class="step">
+          <h3>浏览器历史记录面板</h3>
+          <p><span class="tag">最直接</span>在 Chrome、Edge、Firefox 中按 Ctrl+H（Mac 为 Command+Y）即可打开历史记录。可以按时间浏览，也可以直接搜索域名关键词。</p>
+          <p>小提示：无痕/隐私模式不会写入历史记录，因此记录为空并不等于一定没访问过，需结合网络日志综合判断。</p>
+        </div>
+        <div class="step">
+          <h3>下载与缓存目录</h3>
+          <p><span class="tag">看落地</span>若页面诱导下载了文件，通常会出现在「下载内容」列表和系统下载文件夹中。查看按时间排序的文件，能帮助还原访问轨迹。</p>
+          <p>缓存目录中可能出现页面缩略图与临时文件，但不建议手动删除系统目录，清理请使用浏览器自带功能。</p>
+        </div>
+        <div class="step">
+          <h3>路由器与网络日志</h3>
+          <p><span class="tag">看全局</span>部分家用路由器提供连接记录或访问日志功能。登录管理页面后查看近期域名访问，可以覆盖同一网络下所有设备。</p>
+          <p>多数家用路由器默认不长期保存日志，需提前开启相应选项，且不同品牌位置差异较大。</p>
+        </div>
+        <div class="step">
+          <h3>安全软件报告</h3>
+          <p><span class="tag">看告警</span>主流安全软件会记录拦截事件，包括风险域名、恶意下载与钓鱼链接。拦截列表是判断电脑怎么看不良网站风险的重要参考。</p>
+          <p>如果告警频繁出现，说明设备可能反复触发风险页面，应优先检查浏览器扩展与主页设置。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CASES -->
+  <section class="section" id="cases">
+    <div class="wrap">
+      <span class="eyebrow">场景解析</span>
+      <h2>不同场景下，怎么判断与处理更合适</h2>
+      <p class="lead">以下是几个常见但容易混淆的场景。它们不是标准答案，而是帮助你形成判断框架的参考。</p>
+      <div class="grid grid-2" style="margin-top:26px">
+        <article class="card">
+          <h3>孩子电脑里出现陌生记录</h3>
+          <p>先看记录的时间分布，是集中在一小段时间还是长期存在；再看是否有搜索结果跳转。多数情况源于误点广告或弹窗，不必立刻下结论，耐心沟通比直接追问更有效。</p>
+        </article>
+        <article class="card">
+          <h3>办公电脑被临时借用后</h3>
+          <p>重点检查浏览器主页、默认搜索引擎与桌面快捷方式是否被改动。这类改动往往比单条浏览记录更能说明问题，也更容易被忽视。</p>
+        </article>
+        <article class="card">
+          <h3>电脑频繁弹出奇怪窗口</h3>
+          <p>这通常意味着存在可疑扩展或广告程序。进入扩展管理页面，逐个禁用来排查来源；同时检查启动项，避免程序在开机时自动运行。</p>
+        </article>
+        <article class="card">
+          <h3>记录已经被清空</h3>
+          <p>历史记录被清空后，浏览器层面很难恢复。此时可以从安全软件拦截日志、路由器访问记录和下载文件时间戳三条线索交叉印证。</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FILTER / CHECKLIST -->
+  <section class="section" id="filter" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">交互自查</span>
+      <h2>电脑怎么看不良网站：可筛选的自查清单</h2>
+      <p class="lead">输入关键词或点击标签，快速筛选你关心的自查条目。清单覆盖浏览痕迹、设备状态与防护设置三个方向。</p>
+
+      <div class="toolbar" style="margin-top:26px">
+        <div class="search-box">
+          <label for="searchInput" style="position:absolute;left:-9999px">搜索自查条目</label>
+          <input id="searchInput" type="search" placeholder="搜索：历史记录、弹窗、主页、DNS…" autocomplete="off">
+        </div>
+        <div class="chips" id="chips">
+          <button class="chip" data-cat="all" aria-pressed="true">全部</button>
+          <button class="chip" data-cat="trace" aria-pressed="false">浏览痕迹</button>
+          <button class="chip" data-cat="state" aria-pressed="false">设备状态</button>
+          <button class="chip" data-cat="guard" aria-pressed="false">防护设置</button>
+        </div>
+      </div>
+
+      <div class="grid grid-3" id="checkList">
+        <article class="article-card" data-cat="trace" data-key="历史记录 浏览器 快捷键">
+          <div class="meta"><span>浏览痕迹</span><span>约 3 分钟</span></div>
+          <h3>检查浏览器历史记录</h3>
+          <p>按 Ctrl+H 打开历史记录，按日期查看异常时段的访问条目，留意陌生域名与频繁跳转的搜索页。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">128</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="trace" data-key="下载 文件 缓存 缩略图">
+          <div class="meta"><span>浏览痕迹</span><span>约 2 分钟</span></div>
+          <h3>查看下载内容列表</h3>
+          <p>下载列表中若出现来路不明的安装包或压缩文件，说明页面可能诱导下载。切勿直接运行，先做安全扫描。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">96</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="trace" data-key="地址栏 自动补全 搜索建议">
+          <div class="meta"><span>浏览痕迹</span><span>约 1 分钟</span></div>
+          <h3>留意地址栏自动补全</h3>
+          <p>在地址栏输入开头字符时，浏览器会提示曾访问的站点。这是快速核对的辅助方式，但结论仍需其他线索支撑。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">74</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="state" data-key="弹窗 广告 主页 劫持">
+          <div class="meta"><span>设备状态</span><span>约 5 分钟</span></div>
+          <h3>排查异常弹窗与主页改动</h3>
+          <p>主页或默认搜索引擎被改动，常见于安装捆绑软件。进入浏览器设置恢复默认，并检查可疑扩展。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">143</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="state" data-key="扩展 插件 权限 卸载">
+          <div class="meta"><span>设备状态</span><span>约 4 分钟</span></div>
+          <h3>审查浏览器扩展权限</h3>
+          <p>扩展若要求「读取所有网站数据」，应引起注意。逐个禁用观察弹窗是否消失，可快速定位问题来源。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">88</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="state" data-key="启动项 开机 自启 变慢">
+          <div class="meta"><span>设备状态</span><span>约 4 分钟</span></div>
+          <h3>检查开机自启与运行速度</h3>
+          <p>电脑突然变慢不一定与不良网站有关，但结合自启项增多、风扇持续高速，就有必要做一次完整体检。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">67</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="guard" data-key="DNS 过滤 家长控制 路由器">
+          <div class="meta"><span>防护设置</span><span>约 8 分钟</span></div>
+          <h3>启用家庭 DNS 内容过滤</h3>
+          <p>在路由器中配置具备内容过滤能力的 DNS 服务，能对整个家庭网络生效，从源头上减少误入不良网站的可能。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">156</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="guard" data-key="安全搜索 浏览器 设置 拦截">
+          <div class="meta"><span>防护设置</span><span>约 3 分钟</span></div>
+          <h3>开启浏览器安全搜索</h3>
+          <p>在搜索引擎设置中打开安全搜索选项，并开启浏览器的「阻止已知危险站点」功能，形成第一道防线。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">112</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+
+        <article class="article-card" data-cat="guard" data-key="家长控制 儿童账户 时间限制">
+          <div class="meta"><span>防护设置</span><span>约 6 分钟</span></div>
+          <h3>创建独立儿童账户</h3>
+          <p>为家庭成员建立独立系统账户并开启家长控制，既能限制访问范围，也便于出现问题时定位使用痕迹。</p>
+          <div class="actions">
+            <button class="act likeBtn" type="button" aria-pressed="false">👍 有用 <span class="likeNum">134</span></button>
+            <button class="act favBtn" type="button" aria-pressed="false">☆ 收藏</button>
+          </div>
+        </article>
+      </div>
+      <div class="no-result" id="noResult">没有找到匹配的自查条目，试试其他关键词或切换标签。</div>
+    </div>
+  </section>
+
+  <!-- BANNER -->
+  <section class="section">
+    <div class="wrap">
+      <div class="banner">
+        <div>
+          <h2>比起事后查看，提前设置更省心</h2>
+          <p>净网卫士整理了一份家庭网络防护建议：从路由器 DNS 过滤、系统账户分级到浏览器安全选项，四步完成基础设置。大多数情况下，电脑怎么看不良网站这个问题，会在良好设置下自然减少。</p>
+        </div>
+        <div class="banner-emoji" aria-hidden="true">🛡️</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="section" id="faq" style="background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)">
+    <div class="wrap">
+      <span class="eyebrow">答疑</span>
+      <h2>关于电脑怎么看不良网站的常见疑问</h2>
+      <div style="margin-top:26px">
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">无痕模式下还会留下记录吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>无痕模式不会把访问写入浏览器历史、Cookie 或表单记录，但网络层与安全软件仍可能留下日志。因此电脑怎么看不良网站不能只依赖历史记录，应结合路由器与安全软件报告一起看。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">历史记录被删还能恢复吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>浏览器自身的清除操作通常不可逆，普通用户也很难从数据库文件直接还原。更可行的是查看安全软件拦截记录、下载文件夹时间戳以及同网络下其他设备的访问日志。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">查看家人电脑记录是否合适？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>对未成年子女的设备，监护人可在充分沟通的前提下进行引导性查看。对成年人设备应尊重隐私，征得同意后再操作。技术手段的目的是保护，而不是监视。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">仅仅访问过就一定会中毒吗？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>并不一定。多数不良网站以广告与诱导下载获利，是否中招取决于是否点击了下载、是否授予了权限、系统是否有安全更新。保持系统和浏览器为最新版本，能显著降低风险。</p></div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-q" aria-expanded="false">如何让电脑怎么看不良网站这件事不再发生？<span class="arrow" aria-hidden="true">⌄</span></button>
+          <div class="faq-a"><p>核心是分层防护：网络层用 DNS 过滤，系统层用独立账户与家长控制，设备层装可信安全软件，习惯层做到不点弹窗、不装来路不明软件。四层叠加后，误入概率会明显下降。</p></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <span class="eyebrow">保持联系</span>
+      <h2>把你的疑问告诉我们</h2>
+      <p class="lead">净网卫士持续更新家庭网络安全与电脑怎么看不良网站相关的实践内容。欢迎订阅安全提醒，或把这篇指南分享给需要的家人。</p>
+      <div class="grid grid-2" style="margin-top:24px">
+        <article class="card">
+          <h3>订阅安全提醒</h3>
+          <p>每月一封邮件，汇总近期常见风险页面特征与防护设置更新，不含广告。</p>
+          <div class="actions">
+            <button class="act" id="copyLink" type="button">🔗 复制本页链接</button>
+            <button class="act" id="shareTip" type="button">📤 分享提示</button>
+          </div>
+        </article>
+        <article class="card">
+          <h3>内容合作与反馈</h3>
+          <p>如果你发现本文描述与实际操作存在差异，欢迎反馈。我们会核对后在下一版更新中修正说明。</p>
+          <div class="actions">
+            <button class="act" id="reportBtn" type="button">🚩 反馈问题</button>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h3>净网卫士</h3>
+        <p>专注家庭网络安全科普，帮助用户理性认识电脑怎么看不良网站，从记录检查到主动防护，建立可持续的上网习惯。</p>
+      </div>
+      <div>
+        <h3>内容导航</h3>
+        <a href="#intro">认识风险</a>
+        <a href="#methods">查看方法</a>
+        <a href="#cases">场景解析</a>
+      </div>
+      <div>
+        <h3>实用工具</h3>
+        <a href="#filter">自查清单</a>
+        <a href="#faq">常见问题</a>
+        <a href="#contact">联系我们</a>
+      </div>
+      <div>
+        <h3>安全提示</h3>
+        <p>查看他人设备前请取得同意。未成年人设备由监护人引导使用本指南。</p>
+        <p>© 2026 净网卫士 · 内容仅供参考</p>
+      </div>
+    </div>
+    <div class="copy">本页发布于 2026 年 12 月 3 日 · 请以设备实际界面为准</div>
+  </div>
+</footer>
+
+<button id="toTop" aria-label="回到页面顶部">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  "use strict";
+
+  // 移动端导航折叠
+  var burger = document.getElementById('burger');
+  var navLinks = document.getElementById('navLinks');
+  burger.addEventListener('click', function(){
+    var open = navLinks.classList.toggle('open');
+    burger.setAttribute('aria-expanded', String(open));
+    burger.textContent = open ? '✕' : '☰';
+  });
+  navLinks.addEventListener('click', function(e){
+    if(e.target.tagName === 'A'){
+      navLinks.classList.remove('open');
+      burger.setAttribute('aria-expanded','false');
+      burger.textContent = '☰';
+    }
+  });
+
+  // Toast
+  var toast = document.getElementById('toast');
+  var toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 搜索与标签筛选
+  var searchInput = document.getElementById('searchInput');
+  var chips = Array.prototype.slice.call(document.querySelectorAll('#chips .chip'));
+  var cards = Array.prototype.slice.call(document.querySelectorAll('#checkList .article-card'));
+  var noResult = document.getElementById('noResult');
+  var currentCat = 'all';
+
+  function applyFilter(){
+    var q = searchInput.value.trim().toLowerCase();
+    var visible = 0;
+    cards.forEach(function(card){
+      var cat = card.getAttribute('data-cat');
+      var key = card.getAttribute('data-key').toLowerCase();
+      var text = card.textContent.toLowerCase();
+      var catOk = (currentCat === 'all') || (cat === currentCat);
+      var qOk = q === '' || key.indexOf(q) > -1 || text.indexOf(q) > -1;
+      if(catOk && qOk){
+        card.style.display = '';
+        visible++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+    noResult.style.display = visible === 0 ? 'block' : 'none';
+  }
+  searchInput.addEventListener('input', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      currentCat = chip.getAttribute('data-cat');
+      chips.forEach(function(c){
+        c.setAttribute('aria-pressed', String(c === chip));
+      });
+      applyFilter();
+    });
+  });
+
+  // 点赞
+  Array.prototype.forEach.call(document.querySelectorAll('.likeBtn'), function(btn){
+    btn.addEventListener('click', function(){
+      var numEl = btn.querySelector('.likeNum');
+      var n = parseInt(numEl.textContent, 10);
+      var active = btn.getAttribute('aria-pressed') === 'true';
+      if(active){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('active');
+        numEl.textContent = String(n - 1);
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('active');
+        numEl.textContent = String(n + 1);
+        showToast('已标记为有用');
+      }
+    });
+  });
+
+  // 收藏
+  Array.prototype.forEach.call(document.querySelectorAll('.favBtn'), function(btn){
+    btn.addEventListener('click', function(){
+      var active = btn.getAttribute('aria-pressed') === 'true';
+      if(active){
+        btn.setAttribute('aria-pressed','false');
+        btn.classList.remove('active');
+        btn.textContent = '☆ 收藏';
+        showToast('已取消收藏');
+      } else {
+        btn.setAttribute('aria-pressed','true');
+        btn.classList.add('active');
+        btn.textContent = '★ 已收藏';
+        showToast('已加入收藏');
+      }
+    });
+  });
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click', function(){
+    var url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){
+        showToast('链接已复制到剪贴板');
+      }).catch(function(){
+        showToast('复制失败，请手动复制地址栏链接');
+      });
+    } else {
+      var ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand('copy'); showToast('链接已复制到剪贴板'); }
+      catch(e){ showToast('复制失败，请手动复制地址栏链接'); }
+      document.body.removeChild(ta);
+    }
+  });
+
+  // 分享提示
+  document.getElementById('shareTip').addEventListener('click', function(){
+    showToast('点击浏览器分享按钮，把本页发给家人');
+  });
+
+  // 举报反馈
+  document.getElementById('reportBtn').addEventListener('click', function(){
+    showToast('反馈已记录，我们会在 3 个工作日内核对');
+  });
+
+  // FAQ 折叠
+  Array.prototype.forEach.call(document.querySelectorAll('.faq-q'), function(q){
+    q.addEventListener('click', function(){
+      var expanded = q.getAttribute('aria-expanded') === 'true';
+      var panel = q.nextElementSibling;
+      q.setAttribute('aria-expanded', String(!expanded));
+      if(expanded){
+        panel.classList.remove('open');
+      } else {
+        panel.classList.add('open');
+      }
+    });
+  });
+
+  // 回到顶部
+  var toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 480){ toTop.classList.add('show'); }
+    else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "name": "净网卫士",
+      "url": "https://www.jingwangweishi.example/",
+      "description": "专注家庭网络安全科普，解析电脑怎么看不良网站的记录检查与主动防护方法。",
+      "inLanguage": "zh-CN"
+    },
+    {
+      "@type": "Organization",
+      "name": "净网卫士",
+      "url": "https://www.jingwangweishi.example/",
+      "description": "净网卫士提供家庭网络安全指南，帮助用户理性认识电脑怎么看不良网站，建立可落地的防护设置。"
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "无痕模式下还会留下记录吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "无痕模式不会写入浏览器历史、Cookie 或表单记录，但网络层与安全软件仍可能留下日志，应结合路由器与安全软件报告综合判断。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "历史记录被删还能恢复吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "浏览器自身的清除操作通常不可逆，更可行的是查看安全软件拦截记录、下载文件夹时间戳以及同网络下其他设备的访问日志。"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "仅仅访问过不良网站就一定会中毒吗？",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "并不一定。是否中招取决于是否点击下载、是否授予权限以及系统是否有安全更新，保持系统和浏览器为最新版本可显著降低风险。"
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+</body>
+</html>
